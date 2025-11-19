@@ -1,0 +1,66 @@
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>
+
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-xl font-bold">Gestión de vacunas</h2>    
+  <p-button 
+    label="NUEVO" 
+    icon="pi pi-plus" 
+    styleClass="p-button-success" 
+    [routerLink]="['/vaccines/nuevo']">
+  </p-button>
+</div>
+
+<div class="card">
+  <p-table 
+    [value]="vaccines" 
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="5"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width': '50rem'}">
+    
+    <ng-template #header>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Fabricante</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-vaccine>
+      <tr>
+        <td>{{ vaccine.name }}</td>
+        <td>{{ vaccine.description }}</td>
+        <td>{{ vaccine.manufacturer }}</td>
+        <td>
+          <span 
+            [ngClass]="{
+              'bg-green-100 text-green-700 px-2 py-1 rounded text-xs': vaccine.status === 'ACTIVE',
+              'bg-red-100 text-red-700 px-2 py-1 rounded text-xs': vaccine.status === 'INACTIVE'
+            }">
+            {{ vaccine.status }}
+          </span>
+        </td>
+        <td>
+          <p-button icon="pi pi-pencil" styleClass="p-button-warning p-button-sm mr-2"
+            [routerLink]="['/vaccines/editar', vaccine.id]"></p-button>
+            <p-button 
+              icon="pi pi-ban"
+              styleClass="p-button-secondary p-button-sm mr-2"
+              [disabled]="vaccine.status === 'INACTIVE'"
+              (click)="deactivateVaccine(vaccine)">
+            </p-button>
+          <p-button icon="pi pi-trash" styleClass="p-button-danger p-button-sm" 
+            (click)="deleteVaccine(vaccine)"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

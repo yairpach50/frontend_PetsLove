@@ -1,0 +1,42 @@
+<p-toast></p-toast>
+
+<div class="card p-4 max-w-xl mx-auto">
+  <h2 class="text-2xl font-semibold mb-4">Actualizar Cita</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Mascota</label>
+      <p-select formControlName="pet_id" [options]="pets" optionLabel="name" optionValue="id" placeholder="Seleccione la mascota" class="w-full"></p-select>
+      <small class="text-red-500" *ngIf="getFieldError('pet_id')">{{ getFieldError('pet_id') }}</small>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Veterinario</label>
+      <p-select formControlName="veterinarian_id" [options]="veterinarians" optionLabel="name" optionValue="id" placeholder="Seleccione el veterinario" class="w-full"></p-select>
+      <small class="text-red-500" *ngIf="getFieldError('veterinarian_id')">{{ getFieldError('veterinarian_id') }}</small>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Fecha y Hora</label>
+      <input type="datetime-local" class="p-inputtext w-full" formControlName="date" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Motivo</label>
+      <input pInputText formControlName="reason" class="w-full" placeholder="Motivo" />
+      <small class="text-red-500" *ngIf="getFieldError('reason')">{{ getFieldError('reason') }}</small>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1">Estado</label>
+      <p-select formControlName="status" [options]="statusOptions" class="w-full"></p-select>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button pButton type="button" label="Cancelar" severity="secondary" (click)="cancelar()"></button>
+      <button pButton type="submit" label="Actualizar" [loading]="loading" severity="primary"></button>
+    </div>
+
+  </form>
+</div>

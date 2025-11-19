@@ -1,0 +1,63 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-xl font-bold">Gestión de recetas</h2>  
+  <p-button 
+    label="NUEVO" 
+    icon="pi pi-plus"
+    styleClass="p-button-success" 
+    [routerLink]="['/prescriptions/nuevo']">
+  </p-button>
+</div>
+
+<div class="card">
+  <p-table 
+    [value]="prescriptions" 
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="5"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width': '50rem'}">
+    
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nombre</th>
+        <th>Notas</th>
+        <th>Cita</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-prescription>
+      <tr>
+        <td>{{ prescription.name }}</td>
+        <td>{{ prescription.notes || '-' }}</td>
+
+        <td>
+          <div>{{ prescription.cita?.reason }}</div>
+          <small class="text-gray-500">{{ prescription.cita?.date | date:'dd/MM/yyyy HH:mm' }}</small>
+        </td>
+
+        <td>
+          <p-button
+            icon="pi pi-pencil"
+            styleClass="p-button-warning p-button-sm mr-2"
+            [routerLink]="['/prescriptions/editar', prescription.id]">
+          </p-button>
+
+          <p-button
+            icon="pi pi-trash"
+            styleClass="p-button-danger p-button-sm"
+            (click)="deletePrescription(prescription)">
+          </p-button>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+</div>

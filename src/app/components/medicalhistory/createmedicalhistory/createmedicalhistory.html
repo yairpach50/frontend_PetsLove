@@ -1,0 +1,55 @@
+<p-toast></p-toast>
+
+<div class="card p-4 max-w-xl mx-auto">
+  <h2 class="text-2xl font-semibold mb-4">Crear Historial Médico</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <!-- Seleccionar Mascota -->
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Mascota</label>
+      <p-select
+        formControlName="pet_id"
+        [options]="pets"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Seleccione la mascota"
+        class="w-full">
+      </p-select>
+      <small class="text-red-500" *ngIf="getFieldError('pet_id')">{{ getFieldError('pet_id') }}</small>
+    </div>
+
+    <!-- Descripción -->
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Descripción</label>
+      <input type="text" pInputText class="w-full" formControlName="description" placeholder="Descripción del historial" />
+      <small class="text-red-500" *ngIf="getFieldError('description')">{{ getFieldError('description') }}</small>
+    </div>
+
+    <!-- Fecha -->
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Fecha</label>
+      <input type="date" class="p-inputtext w-full" formControlName="date" />
+      <small class="text-red-500" *ngIf="getFieldError('date')">{{ getFieldError('date') }}</small>
+    </div>
+
+    <!-- Estado -->
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Estado</label>
+      <p-select
+        formControlName="status"
+        [options]="statusOptions"
+        optionLabel="label"
+        optionValue="value"
+        class="w-full">
+      </p-select>
+      <small class="text-red-500" *ngIf="getFieldError('status')">{{ getFieldError('status') }}</small>
+    </div>
+
+    <!-- Botones -->
+    <div class="flex justify-end gap-3">
+      <button pButton type="button" label="Cancelar" severity="secondary" (click)="cancelar()"></button>
+      <button pButton type="submit" label="Guardar" [loading]="loading" severity="primary"></button>
+    </div>
+  </form>
+</div>

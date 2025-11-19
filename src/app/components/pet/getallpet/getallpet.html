@@ -1,0 +1,76 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-xl font-bold">Gestión de mascotas</h2>
+  <p-button 
+      label="NUEVO" 
+      icon="pi pi-plus"
+      styleClass="p-button-success" 
+      [routerLink]="['/pets/nuevo']">
+  </p-button>
+</div>
+
+<div class="card">
+  <p-table
+    [value]="pets" 
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="5"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width': '50rem'}">
+    
+    <ng-template #header>
+      <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Color</th>
+        <th>Propietario</th>
+        <th>Fecha Nac.</th>
+        <th>Status</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-pet>
+      <tr>
+        <td>{{ pet.name }}</td>
+        <td>{{ pet.type }}</td>
+        <td>{{ pet.color }}</td>
+        <td>{{ pet.propietario?.name }}</td>
+        <td>{{ pet.birth_date | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <span 
+            [ngClass]="{
+              'bg-green-100 text-green-700 px-2 py-1 rounded text-xs': pet.status === 'ACTIVE',
+              'bg-red-100 text-red-700 px-2 py-1 rounded text-xs': pet.status === 'INACTIVE'
+            }">
+            {{ pet.status }}
+          </span>
+        </td>
+        <td>
+          <p-button
+            icon="pi pi-pencil"
+            styleClass="p-button-warning p-button-sm mr-2"
+            [routerLink]="['/pets/editar', pet.id]">
+          </p-button>
+          <p-button
+            icon="pi pi-ban"
+            styleClass="p-button-secondary p-button-sm mr-2"
+            [disabled]="pet.status === 'INACTIVE'"
+            (click)="deactivatePet(pet)">
+          </p-button>
+          <p-button
+            icon="pi pi-trash"
+            styleClass="p-button-danger p-button-sm"
+            (click)="deletePet(pet)">
+          </p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

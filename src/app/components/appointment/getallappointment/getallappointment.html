@@ -1,0 +1,83 @@
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>
+
+<div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-bold">Gestión de citas</h2>
+    <p-button 
+      label="NUEVO" 
+      icon="pi pi-plus"
+      styleClass="p-button-success" 
+      [routerLink]="['/appointments/nuevo']">
+  </p-button>
+  </div>
+
+<div class="card">
+  <p-table 
+    [value]="appointments" 
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="5"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width': '50rem'}">
+    <ng-template #header>
+      <tr>
+        <th>Mascota</th>
+        <th>Veterinario</th>
+        <th>Fecha</th>
+        <th>Motivo</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-cita>
+      <tr>
+        <td>{{ cita.mascota?.name }}</td>
+        <td>{{ cita.veterinario?.name }}</td>
+        <td>{{ cita.date | date:'dd/MM/yyyy' }}</td>
+        <td>{{ cita.reason }}</td>
+        <td>
+          <span 
+            [ngClass]="{
+              'bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs': cita.status === 'programado',
+              'bg-green-100 text-green-700 px-2 py-1 rounded text-xs': cita.status === 'completado',
+              'bg-red-100 text-red-700 px-2 py-1 rounded text-xs': cita.status === 'cancelado'
+            }">
+            {{ cita.status }}
+          </span>
+        </td>
+        <td>
+          <p-button
+            icon="pi pi-pencil"
+            styleClass="p-button-warning p-button-sm mr-2"
+            [routerLink]="['/appointments/editar', cita.id]">
+          </p-button>
+
+          <p-button
+            icon="pi pi-check"
+            styleClass="p-button-success p-button-sm mr-2"
+            [disabled]="cita.status !== 'programado'"
+            (click)="completeAppointment(cita.id)">
+          </p-button>
+
+          <p-button
+            icon="pi pi-ban"
+            styleClass="p-button-secondary p-button-sm mr-2"
+            [disabled]="cita.status === 'cancelado'"
+            (click)="cancelAppointment(cita.id)">
+          </p-button>
+
+          <p-button
+            icon="pi pi-trash"
+            styleClass="p-button-danger p-button-sm"
+            (click)="deleteAppointment(cita.id)">
+          </p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,27 @@
+<header class="fixed top-0 left-0 right-0 z-50 flex flex-row items-center h-20 bg-white shadow-lg border-b-4 border-green-500 px-8">
+    
+    <div class="flex items-center space-x-4">
+        <div class="logo-container">
+            <img src="assets/images/logo.png" alt="Logo PetLove" class="h-14 w-auto"/> 
+        </div>
+
+        <div class="flex flex-col items-start -space-y-1">
+            <h1 class="text-3xl font-extrabold text-green-600 tracking-wider">PETS LOVE</h1>
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-widest">Tu Veterinaria de Confianza</p>
+        </div>
+    </div>
+
+    <div class="flex-1">
+        </div>
+
+    <div class="flex items-center">
+        <div 
+          class="w-12 h-12 flex items-center justify-center bg-white text-gray-700 rounded-full 
+                        hover:bg-green-500 hover:text-white transition-all duration-300 cursor-pointer"
+          (click)="menu.toggle($event)">
+          <i class="pi pi-bars text-2xl" style="font-size: 1.5rem"></i>
+        </div>
+
+        <p-menu #menu [model]="userMenuItems" [popup]="true" [style]="{'z-index': '1000'}"></p-menu>
+    </div>
+</header>

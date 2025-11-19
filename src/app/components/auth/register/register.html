@@ -1,0 +1,113 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-green-50 to-white relative overflow-hidden">
+
+  <!-- Fondo decorativo -->
+  <div class="absolute inset-0 opacity-10 bg-[url('/assets/paws-pattern.svg')] bg-repeat"></div>
+
+  <div class="max-w-md w-full z-10 animate-login-fade">
+    <p-card class="shadow-xl rounded-2xl overflow-hidden border border-green-100 bg-white/80 backdrop-blur-sm">
+
+      <!-- Encabezado con ícono -->
+      <div class="flex flex-col items-center mb-6 mt-4">
+        <div class="w-20 h-20 bg-green-100 text-green-600 flex items-center justify-center rounded-full mb-3 shadow-md">
+          <i class="pi pi-user" style="font-size: 2rem;"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-700">Registrar Usuario</h2>
+        <p class="text-gray-500 text-sm">Únete a PetsLove 🐾</p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6 px-4 pb-4">
+
+        <!-- Username -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Username *</label>
+          <input 
+            pInputText 
+            type="text"
+            formControlName="username" 
+            class="w-full rounded-lg border-gray-300 focus:border-green-400 focus:ring-2 focus:ring-green-200 transition-all"
+            placeholder="Ingrese su username"
+            [class.ng-invalid]="form.get('username')?.invalid && form.get('username')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('username')">
+            {{ getFieldError('username') }}
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Email *</label>
+          <input 
+            pInputText 
+            type="email"
+            formControlName="email" 
+            class="w-full rounded-lg border-gray-300 focus:border-green-400 focus:ring-2 focus:ring-green-200 transition-all"
+            placeholder="ejemplo@correo.com"
+            [class.ng-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('email')">
+            {{ getFieldError('email') }}
+          </small>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Contraseña *</label>
+          <input 
+            pInputText 
+            type="password" 
+            formControlName="password" 
+            class="w-full rounded-lg border-gray-300 focus:border-green-400 focus:ring-2 focus:ring-green-200 transition-all"
+            placeholder="Ingrese su contraseña"
+            [class.ng-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('password')">
+            {{ getFieldError('password') }}
+          </small>
+        </div>
+
+        <!-- Confirmar Contraseña -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Confirmar Contraseña *</label>
+          <input 
+            pInputText 
+            type="password" 
+            formControlName="confirmPassword" 
+            class="w-full rounded-lg border-gray-300 focus:border-green-400 focus:ring-2 focus:ring-green-200 transition-all"
+            placeholder="Confirme su contraseña"
+            [class.ng-invalid]="form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('confirmPassword')">
+            {{ getFieldError('confirmPassword') }}
+          </small>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex flex-col space-y-3 mt-6">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-green-500 hover:bg-green-600 text-white w-full rounded-lg font-semibold transition-all"
+            label="Registrarse"
+            icon="pi pi-user-plus"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-text w-full text-green-600 hover:text-green-700 font-medium"
+            label="¿Ya tienes cuenta? Iniciar Sesión"
+            icon="pi pi-sign-in"
+            (click)="goToLogin()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </form>
+
+    </p-card>
+  </div>
+</div>
+
+<p-toast></p-toast>

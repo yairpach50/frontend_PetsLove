@@ -1,0 +1,32 @@
+<p-toast></p-toast>
+
+<div class="card max-w-2xl mx-auto p-6">
+  <h2 class="text-xl font-semibold mb-4">Editar Prescripción</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Nombre</label>
+      <input pInputText class="w-full" formControlName="name" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Notas</label>
+      <textarea pInputText class="w-full" formControlName="notes"></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="block mb-1 font-medium">Cita Asociada</label>
+      <p-select 
+        [options]="appointments"
+        formControlName="appointment_id">
+      </p-select>
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <p-button label="Cancelar" styleClass="p-button-secondary" (click)="cancelar()"></p-button>
+      <p-button label="Actualizar" type="submit" icon="pi pi-check" [loading]="loading"></p-button>
+    </div>
+
+  </form>
+</div>
