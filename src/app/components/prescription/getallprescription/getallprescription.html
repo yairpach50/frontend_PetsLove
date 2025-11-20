@@ -1,60 +1,101 @@
 <p-toast></p-toast>
 <p-confirmDialog></p-confirmDialog>
 
-<div class="flex justify-between items-center mb-4">
-  <h2 class="text-xl font-bold">Gestión de recetas</h2>  
+<div class="flex justify-between items-center mb-4 px-4 mt-4">
+  <h2 class="text-2xl font-bold text-gray-800">Gestión de Recetas</h2>  
   <p-button 
-    label="NUEVO" 
+    label="Nueva Receta" 
     icon="pi pi-plus"
     styleClass="p-button-success" 
     [routerLink]="['/prescriptions/nuevo']">
   </p-button>
 </div>
 
-<div class="card">
+<div class="card px-4 pb-4">
   <p-table 
     [value]="prescriptions" 
     [loading]="loading"
     [paginator]="true"
     [rows]="5"
     [showCurrentPageReport]="true"
-    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
-    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} recetas"
+    [rowsPerPageOptions]="[5, 10, 25]"
     dataKey="id"
-    styleClass="p-datatable-striped"
-    [tableStyle]="{'min-width': '50rem'}">
+    styleClass="p-datatable-sm p-datatable-striped p-datatable-gridlines"
+    [tableStyle]="{'min-width': '60rem'}">
     
     <ng-template pTemplate="header">
       <tr>
-        <th>Nombre</th>
-        <th>Notas</th>
-        <th>Cita</th>
-        <th>Acciones</th>
+        <th style="width: 15%">Nombre Receta</th>
+        <th style="width: 20%">Cita / Fecha</th>
+        <th style="width: 40%">Medicamentos</th> <th style="width: 15%">Notas</th>
+        <th style="width: 10%">Acciones</th>
       </tr>
     </ng-template>
 
     <ng-template pTemplate="body" let-prescription>
       <tr>
-        <td>{{ prescription.name }}</td>
-        <td>{{ prescription.notes || '-' }}</td>
+        <td class="font-semibold">{{ prescription.name }}</td>
 
         <td>
-          <div>{{ prescription.cita?.reason }}</div>
-          <small class="text-gray-500">{{ prescription.cita?.date | date:'dd/MM/yyyy HH:mm' }}</small>
+          <div class="font-medium">{{ prescription.cita?.reason }}</div>
+          <div class="text-sm text-gray-500">
+            <i class="pi pi-calendar mr-1"></i>
+            {{ prescription.cita?.date | date:'dd/MM/yyyy HH:mm' }}
+          </div>
         </td>
 
         <td>
-          <p-button
-            icon="pi pi-pencil"
-            styleClass="p-button-warning p-button-sm mr-2"
-            [routerLink]="['/prescriptions/editar', prescription.id]">
-          </p-button>
+          <div *ngIf="prescription.medicamentos && prescription.medicamentos.length > 0; else noMeds">
+            <ul class="list-none p-0 m-0">
+              <li *ngFor="let med of prescription.medicamentos" class="mb-2 border-b border-gray-100 pb-1 last:border-0 last:pb-0">
+                <span class="font-bold text-indigo-700">{{ med.name }}</span>
+                
+                <div class="text-sm text-gray-600 ml-2">
+                  <span *ngIf="med.PrescriptionMedicine?.dosage">
+                    <strong>Dosis:</strong> {{ med.PrescriptionMedicine.dosage }}
+                  </span>
+                  <span *ngIf="med.PrescriptionMedicine?.duration">
+                    | <strong>Duración:</strong> {{ med.PrescriptionMedicine.duration }}
+                  </span>
+                </div>
+                <div *ngIf="med.PrescriptionMedicine?.instructions" class="text-xs text-gray-500 italic ml-2">
+                  Nota: {{ med.PrescriptionMedicine.instructions }}
+                </div>
+              </li>
+            </ul>
+          </div>
+          <ng-template #noMeds>
+            <span class="text-gray-400 italic text-sm">Sin medicamentos</span>
+          </ng-template>
+        </td>
 
-          <p-button
-            icon="pi pi-trash"
-            styleClass="p-button-danger p-button-sm"
-            (click)="deletePrescription(prescription)">
-          </p-button>
+        <td>
+          <span *ngIf="prescription.notes">{{ prescription.notes }}</span>
+          <span *ngIf="!prescription.notes" class="text-gray-400">-</span>
+        </td>
+
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+            <button 
+              pButton 
+              pRipple 
+              icon="pi pi-pencil" 
+              class="p-button-rounded p-button-warning p-button-text"
+              [routerLink]="['/prescriptions/editar', prescription.id]"
+              pTooltip="Editar"
+              tooltipPosition="top">
+            </button>
+            <button 
+              pButton 
+              pRipple 
+              icon="pi pi-trash" 
+              class="p-button-rounded p-button-danger p-button-text"
+              (click)="deletePrescription(prescription)"
+              pTooltip="Eliminar"
+              tooltipPosition="top">
+            </button>
+          </div>
         </td>
       </tr>
     </ng-template>

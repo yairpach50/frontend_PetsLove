@@ -1,32 +1,100 @@
 <p-toast></p-toast>
 
-<div class="card max-w-2xl mx-auto p-6">
-  <h2 class="text-xl font-semibold mb-4">Nueva Receta</h2>
+<div class="card max-w-4xl mx-auto p-6 shadow-lg rounded-lg bg-white mt-5">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Nueva Receta Médica</h2>
 
   <form [formGroup]="form" (ngSubmit)="submit()">
 
-    <div class="mb-4">
-      <label class="block mb-1 font-medium">Nombre</label>
-      <input pInputText class="w-full" formControlName="name" placeholder="Nombre de la receta" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">Nombre/Título Receta *</label>
+        <input pInputText class="w-full" formControlName="name" placeholder="Ej: Tratamiento Infección" />
+        <small *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-red-500">Requerido</small>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">Cita Asociada *</label>
+        <p-select 
+          [options]="appointments" 
+          formControlName="appointment_id" 
+          placeholder="Seleccione una cita"
+          styleClass="w-full"
+          [filter]="true"
+          filterBy="label">
+        </p-select>
+        <small *ngIf="form.get('appointment_id')?.invalid && form.get('appointment_id')?.touched" class="text-red-500">Requerido</small>
+      </div>
     </div>
 
-    <div class="mb-4">
-      <label class="block mb-1 font-medium">Notas</label>
-      <textarea pInputText class="w-full" formControlName="notes" placeholder="Notas adicionales"></textarea>
+    <div class="mb-6">
+      <label class="block mb-1 font-medium text-gray-700">Notas Generales</label>
+      <textarea pInputText class="w-full p-2 border rounded" rows="3" formControlName="notes" placeholder="Observaciones generales..."></textarea>
     </div>
 
-    <div class="mb-4">
-      <label class="block mb-1 font-medium">Cita Asociada</label>
-      <p-select 
-        [options]="appointments"
-        formControlName="appointment_id"
-        placeholder="Seleccione una cita">
-      </p-select>
+    <hr class="my-6 border-gray-300">
+
+    <div class="mb-4 flex justify-between items-center">
+      <h3 class="text-lg font-semibold text-gray-700">Medicamentos</h3>
+      <p-button 
+        label="Agregar Medicamento" 
+        icon="pi pi-plus" 
+        size="small" 
+        (click)="addMedicine()" 
+        styleClass="p-button-outlined p-button-info">
+      </p-button>
     </div>
 
-    <div class="flex justify-end gap-2">
+    <div formArrayName="medicines">
+      <div *ngFor="let medicine of medicinesArray.controls; let i = index" [formGroupName]="i" class="p-4 mb-4 border rounded-lg bg-gray-50 relative">
+        
+        <button 
+          type="button" 
+          (click)="removeMedicine(i)" 
+          class="absolute top-2 right-2 text-red-500 hover:text-red-700 p-2"
+          title="Eliminar medicamento">
+          <i class="pi pi-trash"></i>
+        </button>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pr-8">
+          
+          <div class="col-span-1 md:col-span-2 lg:col-span-1">
+            <label class="block text-sm font-medium mb-1">Medicamento *</label>
+            <p-select 
+              [options]="medicinesList" 
+              formControlName="medicine_id" 
+              placeholder="Seleccionar..."
+              appendTo="body"
+              [filter]="true"
+              styleClass="w-full">
+            </p-select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Dosis *</label>
+            <input pInputText formControlName="dosage" class="w-full p-inputtext-sm" placeholder="Ej: 1 tableta" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Duración</label>
+            <input pInputText formControlName="duration" class="w-full p-inputtext-sm" placeholder="Ej: 8 horas" />
+          </div>
+
+           <div>
+            <label class="block text-sm font-medium mb-1">Instrucciones</label>
+            <input pInputText formControlName="instructions" class="w-full p-inputtext-sm" placeholder="Ej: Con comida" />
+          </div>
+
+        </div>
+      </div>
+      
+      <div *ngIf="medicinesArray.length === 0" class="text-center p-4 text-gray-500 italic border border-dashed rounded">
+        No hay medicamentos agregados a esta receta.
+      </div>
+    </div>
+
+    <div class="mt-8 flex justify-end gap-3">
       <p-button label="Cancelar" styleClass="p-button-secondary" (click)="cancelar()"></p-button>
-      <p-button label="Guardar" type="submit" icon="pi pi-check" [loading]="loading"></p-button>
+      <p-button label="Guardar Receta" type="submit" icon="pi pi-check" [loading]="loading"></p-button>
     </div>
 
   </form>

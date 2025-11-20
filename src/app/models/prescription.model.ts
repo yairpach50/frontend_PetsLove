@@ -8,4 +8,14 @@ export interface PrescriptionI {
     date: string;
     reason: string;
   };
+  medicamentos?: {
+    id: number;
+    name: string;
+    description?: string;
+    PrescriptionMedicine: {
+      dosage?: string;
+      duration?: string;
+      instructions?: string;
+    };
+  }[];
 }
